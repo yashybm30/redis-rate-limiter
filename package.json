@@ -1,0 +1,52 @@
+{
+  "name": "redis-rate-limiter",
+  "version": "0.1.0",
+  "description": "Atomic Redis token-bucket and sliding-window rate limiting with a NestJS guard and reproducible benchmark",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "format": "prettier --write src test",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "pretest:integration": "npm run build",
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "benchmark": "npm run build && node scripts/benchmark.mjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "ioredis": "^5.6.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24.0.0",
+    "@types/express": "^5.0.0",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.1.0",
+    "vitest": "^5.0.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "eslint": "^10.14.0",
+    "typescript-eslint": "^8.0.0",
+    "prettier": "^3.6.0",
+    "@types/jsonwebtoken": "^9.0.10"
+  },
+  "overrides": {
+    "multer": "^2.4.1",
+    "js-yaml": "^5.4.1",
+    "deepmerge-ts": "^8.0.0"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
